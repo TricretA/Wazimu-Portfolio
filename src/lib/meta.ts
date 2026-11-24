@@ -2,7 +2,6 @@ import { site, absoluteUrl } from '../data/site';
 import { solvedProblems, findProblem, problemCount } from '../data/problems';
 import { insights, findInsight } from '../data/insights';
 import { services, findService } from '../data/services';
-import { legalPages, privacyPolicy, termsOfService, dataDeletion } from '../data/legal';
 import { pathFor, toRoute, type Route } from './route';
 
 /**
@@ -158,29 +157,10 @@ export function headFor(route: Route): Head {
         ogImage: DEFAULT_OG
       };
 
-    case 'privacy':
-      return legalHead(privacyPolicy.title, privacyPolicy.tagline, pathFor.legal('privacy'));
-
-    case 'terms':
-      return legalHead(termsOfService.title, termsOfService.tagline, pathFor.legal('terms'));
-
-    case 'data':
-      return legalHead(dataDeletion.title, dataDeletion.tagline, pathFor.legal('data'));
-
     case 'not-found':
     default:
       return notFoundHead();
   }
-}
-
-function legalHead(title: string, tagline: string, path: string): Head {
-  return {
-    title: titled(title),
-    description: clamp(tagline),
-    canonical: absoluteUrl(path),
-    ogType: 'article',
-    ogImage: DEFAULT_OG
-  };
 }
 
 function notFoundHead(): Head {
@@ -244,12 +224,6 @@ export const routeTable: RouteEntry[] = [
     priority: 0.7,
     changefreq: 'monthly' as const,
     lastmod: post.updated ?? post.published
-  })),
-
-  ...legalPages.map((page) => ({
-    path: pathFor.legal(page.slug),
-    priority: 0.2,
-    changefreq: 'yearly' as const
   }))
 ];
 

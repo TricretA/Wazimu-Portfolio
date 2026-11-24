@@ -29,9 +29,6 @@ export type Route =
   | { kind: 'service'; slug: string }
   | { kind: 'about' }
   | { kind: 'contact' }
-  | { kind: 'privacy' }
-  | { kind: 'terms' }
-  | { kind: 'data' }
   | { kind: 'not-found' };
 
 export type RouteKind = Route['kind'];
@@ -55,9 +52,6 @@ export function toRoute(pathname: string): Route {
   const path = normalise(pathname);
 
   if (path === '/') return { kind: 'home' };
-  if (path === '/privacy') return { kind: 'privacy' };
-  if (path === '/terms') return { kind: 'terms' };
-  if (path === '/data') return { kind: 'data' };
   if (path === '/about') return { kind: 'about' };
   if (path === '/contact') return { kind: 'contact' };
   if (path === '/work') return { kind: 'work-index' };
@@ -80,7 +74,7 @@ export function toRoute(pathname: string): Route {
  * Builds the path for a route. The single place URL shapes are written down.
  *
  * Every path ends in a slash because that is the form Cloudflare Pages
- * actually serves: a request for `/privacy` gets a 307 to `/privacy/`. Emitting
+ * actually serves: a request for `/about` gets a 307 to `/about/`. Emitting
  * the unslashed form would put a redirect between a crawler and all sixty-six
  * pages, and would make every canonical and sitemap entry point at a URL that
  * is not the one returning 200. `toRoute` strips the slash again when matching,
@@ -95,8 +89,7 @@ export const pathFor = {
   serviceIndex: () => '/services/',
   service: (slug: string) => `/services/${slug}/`,
   about: () => '/about/',
-  contact: () => '/contact/',
-  legal: (slug: string) => `/${slug}/`
+  contact: () => '/contact/'
 };
 
 interface NavigateOptions {

@@ -401,18 +401,6 @@ export function schemaFor(route: Route): Json[] {
       ];
     }
 
-    case 'privacy':
-    case 'terms':
-    case 'data':
-      return [
-        {
-          '@type': 'WebPage',
-          url: absoluteUrl(pathFor.legal(route.kind)),
-          isPartOf: { '@id': ID.website },
-          publisher: { '@id': ID.person }
-        }
-      ];
-
     default:
       return [];
   }

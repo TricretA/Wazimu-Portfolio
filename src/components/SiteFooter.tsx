@@ -3,8 +3,6 @@ import { ArrowUpRight, Mail } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { site } from '../data/site';
 import { problemCount } from '../data/problems';
-import { legalPages } from '../data/legal';
-import { pathFor, routeLink } from '../lib/route';
 
 /** 23 → "23rd". Handles the 11/12/13 exceptions. */
 function ordinal(value: number) {
@@ -61,18 +59,6 @@ export default function SiteFooter() {
             >
               GitHub <ArrowUpRight className="h-3 w-3" />
             </a>
-            {/* Privacy, Terms and Data sit here because platform reviewers —
-                Meta's WhatsApp API among them — expect all three at a findable
-                footer URL. Order comes from `legalPages`. */}
-            {legalPages.map((page) => (
-              <a
-                key={page.slug}
-                {...routeLink(pathFor.legal(page.slug))}
-                className="transition-colors hover:text-[var(--text)]"
-              >
-                {page.label}
-              </a>
-            ))}
             <a
               href={site.cvUrl}
               target="_blank"

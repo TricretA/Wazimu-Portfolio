@@ -61,6 +61,24 @@ export interface SolvedProblem {
 
 export const solvedProblems: SolvedProblem[] = [
   {
+    slug: 'tricid',
+    title: 'Tricid',
+    summary:
+      'A self-hosted render engine that turns a designed template into finished images, PDFs and videos from an editor, an API, a signed URL or an AI assistant.',
+    problem:
+      'Businesses that produce posters, social graphics, certificates and short videos in volume redo the layout by hand every time a price or a line of text changes, like the daily data-bundle price posters. Hosted render services rent that capability by the render, and your templates and data live on their servers.',
+    solution:
+      'Built Tricid as a TypeScript monorepo: a Studio editor with layers for text, images, shapes, SVG and groups, auto-fit text, effects and a timeline for video; a Placid-compatible REST API plus a native /api/v1; and a signed URL API that returns a finished render straight into an <img> tag or an email. Public form pages let visitors generate their own image, bulk Actions render from a sitemap or URL list, and a Placid importer keeps original template UUIDs so existing integrations keep working. An MCP server lets Claude and Cursor create renders, with Zapier, Make and n8n integrations, signed webhooks and scoped API tokens alongside. Rendering runs on headless-Chromium image/PDF, FFmpeg video and speech-to-text captioning workers, hardened with an SSRF guard, SVG sanitiser and rate limits, and covered by golden-image, contract, reliability and load tests in CI with a Docker deploy pipeline.',
+    outcome:
+      'Posters, PDFs and videos now render on demand from a template library instead of being rebuilt by hand; the project shown holds 42 imported poster templates. It runs in private, single-owner use while hardening and testing finish, with documentation published and no public release yet.',
+    image: '/work/tricid.webp',
+    link: 'https://docs.tricid.co.ke',
+    linkText: 'Read the docs',
+    repo: 'private',
+    category: 'Automation',
+    status: 'public'
+  },
+  {
     slug: 'pesatrix',
     title: 'Pesatrix',
     summary:
@@ -384,6 +402,44 @@ export const solvedProblems: SolvedProblem[] = [
     repo: 'public',
     category: 'Mobile Apps',
     status: 'private'
+  },
+  {
+    slug: 'zafiro',
+    title: 'Zafiro Autonomous',
+    summary:
+      'An extended fork of the open-source Zafiro Android AI agent that turns a single phone assistant into a team of autonomous agents, with a live dashboard.',
+    problem:
+      'Phone AI agents answer one prompt and stop. Anything recurring, like monitoring an account, drafting, posting or reporting, still needs a person to start each run, watch it and approve it, and handing an agent real control of a phone with no checkpoints is risky.',
+    solution:
+      'Forked the MIT-licensed Zafiro (Kotlin, Jetpack Compose, bring-your-own-key, Shizuku, MCP and Skills) and built an autonomous layer on top: agent profiles that run on demand or in the background, teams of agents such as a four-agent Reddit team of analyst, director, engager and executor, self-learning runs, and a live dashboard where every run is a card you can watch, stop or approve. Approval gates sit in front of anything consequential, with new tools for web fetch and search, RSS, scheduling and HTTP requests, cloud speech-to-text, bundled skill packs and MCP seeds, full backup, an in-app updater and a signed-APK release pipeline with weekly upstream sync.',
+    outcome:
+      'Nine signed release builds (v1.11 to v1.16) have shipped from CI. A phone can run a team of agents on a schedule and only interrupts the owner when a decision is needed. Built on niki914’s original Zafiro, and the releases are marked as not yet verified on every phone.',
+    image: '/work/zafiro.webp',
+    link: 'https://github.com/TricretA/my-zafiro',
+    linkText: 'View the repo',
+    repoUrl: 'https://github.com/TricretA/my-zafiro',
+    repo: 'public',
+    category: 'Mobile Apps',
+    status: 'public'
+  },
+  {
+    slug: 'pocketpen',
+    title: 'Pocketpen',
+    summary:
+      'An open-source Android keyboard with a clipboard that remembers, built-in AI writing tools, voice typing and handwriting, forked from HeliBoard.',
+    problem:
+      'Most keyboards forget what you copied, and rewriting or translating a message means leaving the keyboard for another app. The ones that add AI or voice usually add accounts and analytics too, while HeliBoard, a strong and private typing engine, has no AI, voice or handwriting.',
+    solution:
+      'Kept HeliBoard’s typing engine (suggestions, autocorrect, dictionaries, many languages) and added a persistent clipboard with retention, pinned items, images and instant screenshot suggestions that never stores passwords or one-time codes; an AI writing assistant with Claude, ChatGPT, OpenRouter, Groq or NVIDIA using your own key, encrypted in the Android Keystore and disabled in password fields; voice typing through Groq Whisper or the on-device recognizer with an offline fallback; on-device handwriting; and a Gboard-style customisable toolbar, 21 themes and 30+ fonts. Settings were rebuilt as a title, one line of explanation and a switch, with no analytics or telemetry.',
+    outcome:
+      'v0.2.0 shipped as the first official beta APK, and CI publishes pre-release builds from the latest commit. Released under GPL-3.0, inherited from HeliBoard.',
+    image: '/work/pocketpen.webp',
+    link: 'https://github.com/TricretA/PocketPen/releases/latest',
+    linkText: 'Get the APK',
+    repoUrl: 'https://github.com/TricretA/PocketPen',
+    repo: 'public',
+    category: 'Mobile Apps',
+    status: 'public'
   },
 
   /* -------------------------------- Automation ------------------------------ */

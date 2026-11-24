@@ -11,8 +11,6 @@ import Insights from './components/Insights';
 import SiteFooter from './components/SiteFooter';
 import AboutModal from './components/AboutModal';
 import BackToTop from './components/BackToTop';
-import LegalPage from './components/LegalPage';
-import DataDeletionPage from './components/DataDeletionPage';
 import WorkPage from './components/WorkPage';
 import WorkIndexPage from './components/WorkIndexPage';
 import InsightPage from './components/InsightPage';
@@ -22,7 +20,6 @@ import ServiceIndexPage from './components/ServiceIndexPage';
 import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
 import NotFoundPage from './components/NotFoundPage';
-import { privacyPolicy, termsOfService } from './data/legal';
 import { findProblem } from './data/problems';
 import { findInsight } from './data/insights';
 import { findService } from './data/services';
@@ -91,12 +88,6 @@ export default function App() {
 
   if (!isOverlay) {
     switch (route.kind) {
-      case 'privacy':
-        return <LegalPage doc={privacyPolicy} />;
-      case 'terms':
-        return <LegalPage doc={termsOfService} />;
-      case 'data':
-        return <DataDeletionPage />;
       case 'work-index':
         return <WorkIndexPage />;
       case 'insight-index':

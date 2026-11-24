@@ -79,7 +79,6 @@ Everything the site renders lives in `src/data` — edit these rather than the c
 | `testimonials.ts` | Client quotes, attribution, and the project each links to         |
 | `insights.ts`     | Articles. `**wrapped**` text renders as accent emphasis           |
 | `faqs.ts`         | The contact-page questions, shared with the FAQPage schema        |
-| `legal.ts`        | Privacy, Terms, and Data Deletion copy, plus `DELETION_ENDPOINT`  |
 
 Adding a case study to `problems.ts` gives it a URL, a prerendered page, `CreativeWork`
 schema, a sitemap entry, an llms.txt line and internal links from its category siblings.
@@ -111,7 +110,6 @@ domain is a one-line edit.
 | `/insights/<slug>` | One article (3) |
 | `/about` | Background and specialisms |
 | `/contact` | Contact routes and buyer FAQs |
-| `/privacy` `/terms` `/data` | Legal, required by platform reviewers |
 
 ### Pages and overlays
 

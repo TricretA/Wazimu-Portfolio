@@ -154,7 +154,7 @@ export interface AboutFact {
  * pass has no way to reconcile them. These four are all checkable from the page.
  */
 export const aboutFacts: AboutFact[] = [
-  { value: '48', label: 'Documented case studies' },
+  { value: '51', label: 'Documented case studies' },
   { value: '6+', label: 'Years building' },
   { value: 'AI', label: '& automation specialist' },
   { value: 'KE', label: 'Based in Kenya' }
