@@ -61,24 +61,6 @@ export interface SolvedProblem {
 
 export const solvedProblems: SolvedProblem[] = [
   {
-    slug: 'tricid',
-    title: 'Tricid',
-    summary:
-      'A self-hosted render engine that turns a designed template into finished images, PDFs and videos from an editor, an API, a signed URL or an AI assistant.',
-    problem:
-      'Businesses that produce posters, social graphics, certificates and short videos in volume redo the layout by hand every time a price or a line of text changes, like the daily data-bundle price posters. Hosted render services rent that capability by the render, and your templates and data live on their servers.',
-    solution:
-      'Built Tricid as a TypeScript monorepo: a Studio editor with layers for text, images, shapes, SVG and groups, auto-fit text, effects and a timeline for video; a Placid-compatible REST API plus a native /api/v1; and a signed URL API that returns a finished render straight into an <img> tag or an email. Public form pages let visitors generate their own image, bulk Actions render from a sitemap or URL list, and a Placid importer keeps original template UUIDs so existing integrations keep working. An MCP server lets Claude and Cursor create renders, with Zapier, Make and n8n integrations, signed webhooks and scoped API tokens alongside. Rendering runs on headless-Chromium image/PDF, FFmpeg video and speech-to-text captioning workers, hardened with an SSRF guard, SVG sanitiser and rate limits, and covered by golden-image, contract, reliability and load tests in CI with a Docker deploy pipeline.',
-    outcome:
-      'Posters, PDFs and videos now render on demand from a template library instead of being rebuilt by hand; the project shown holds 42 imported poster templates. It runs in private, single-owner use while hardening and testing finish, with documentation published and no public release yet.',
-    image: '/work/tricid.webp',
-    link: 'https://docs.tricid.co.ke',
-    linkText: 'Read the docs',
-    repo: 'private',
-    category: 'Automation',
-    status: 'public'
-  },
-  {
     slug: 'pesatrix',
     title: 'Pesatrix',
     summary:

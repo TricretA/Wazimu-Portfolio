@@ -28,6 +28,7 @@ export type Route =
   | { kind: 'service-index' }
   | { kind: 'service'; slug: string }
   | { kind: 'about' }
+  | { kind: 'tricreta' }
   | { kind: 'contact' }
   | { kind: 'not-found' };
 
@@ -53,6 +54,7 @@ export function toRoute(pathname: string): Route {
 
   if (path === '/') return { kind: 'home' };
   if (path === '/about') return { kind: 'about' };
+  if (path === '/tricreta') return { kind: 'tricreta' };
   if (path === '/contact') return { kind: 'contact' };
   if (path === '/work') return { kind: 'work-index' };
   if (path === '/insights') return { kind: 'insight-index' };
@@ -89,6 +91,7 @@ export const pathFor = {
   serviceIndex: () => '/services/',
   service: (slug: string) => `/services/${slug}/`,
   about: () => '/about/',
+  tricreta: () => '/tricreta/',
   contact: () => '/contact/'
 };
 

@@ -2,6 +2,7 @@ import { site, absoluteUrl } from '../data/site';
 import { solvedProblems, findProblem, problemCount } from '../data/problems';
 import { insights, findInsight } from '../data/insights';
 import { services, findService } from '../data/services';
+import { tricreta } from '../data/tricreta';
 import { pathFor, toRoute, type Route } from './route';
 
 /**
@@ -135,6 +136,15 @@ export function headFor(route: Route): Head {
       };
     }
 
+    case 'tricreta':
+      return {
+        title: 'Tricreta: posters, videos and PDFs from one template',
+        description: clamp(tricreta.summary),
+        canonical: absoluteUrl(pathFor.tricreta()),
+        ogType: 'website',
+        ogImage: absoluteUrl(tricreta.ogImage)
+      };
+
     case 'about':
       return {
         title: `About ${site.name} — ${site.jobTitle}`,
@@ -200,6 +210,7 @@ export interface RouteEntry {
  */
 export const routeTable: RouteEntry[] = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
+  { path: pathFor.tricreta(), priority: 0.9, changefreq: 'weekly' },
   { path: pathFor.workIndex(), priority: 0.9, changefreq: 'weekly' },
   { path: pathFor.serviceIndex(), priority: 0.9, changefreq: 'monthly' },
   { path: pathFor.insightIndex(), priority: 0.8, changefreq: 'weekly' },

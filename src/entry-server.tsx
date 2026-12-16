@@ -8,6 +8,7 @@ import { site, aboutParagraphs, analytics, verification } from './data/site';
 import { services } from './data/services';
 import { solvedProblems, categories } from './data/problems';
 import { insightsByDate } from './data/insights';
+import { tricreta } from './data/tricreta';
 
 /**
  * The build-time half of the app.
@@ -61,6 +62,7 @@ export const seo = {
   analytics,
   verification,
   aboutParagraphs,
+  tricreta,
   services,
   problems: solvedProblems,
   categories: categories.filter((category) => category !== 'All'),

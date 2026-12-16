@@ -3,6 +3,7 @@ import { solvedProblems, findProblem, problemCount } from '../data/problems';
 import { insights, findInsight } from '../data/insights';
 import { services, findService, type Faq } from '../data/services';
 import { contactFaqs } from '../data/faqs';
+import { tricreta } from '../data/tricreta';
 import { testimonials } from '../data/testimonials';
 import { pathFor, type Route } from './route';
 
@@ -218,6 +219,27 @@ export function schemaFor(route: Route): Json[] {
             url: absoluteUrl(pathFor.work(project.slug))
           }))
         }
+      ];
+
+    case 'tricreta':
+      return [
+        person(),
+        {
+          '@type': 'SoftwareApplication',
+          '@id': `${tricreta.url}/#software`,
+          name: tricreta.name,
+          description: tricreta.summary,
+          url: tricreta.url,
+          image: absoluteUrl(tricreta.ogImage),
+          applicationCategory: 'DesignApplication',
+          operatingSystem: 'Web',
+          founder: { '@id': ID.person },
+          sameAs: tricreta.socials.map((social) => social.href)
+        },
+        breadcrumbs([
+          { name: 'Home', path: pathFor.home() },
+          { name: tricreta.name, path: pathFor.tricreta() }
+        ])
       ];
 
     case 'about':

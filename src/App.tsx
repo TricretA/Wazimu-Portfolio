@@ -19,6 +19,7 @@ import ServicePage from './components/ServicePage';
 import ServiceIndexPage from './components/ServiceIndexPage';
 import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
+import TricretaPage from './components/TricretaPage';
 import NotFoundPage from './components/NotFoundPage';
 import { findProblem } from './data/problems';
 import { findInsight } from './data/insights';
@@ -94,6 +95,8 @@ export default function App() {
         return <InsightIndexPage />;
       case 'service-index':
         return <ServiceIndexPage />;
+      case 'tricreta':
+        return <TricretaPage />;
       case 'about':
         return <AboutPage />;
       case 'contact':

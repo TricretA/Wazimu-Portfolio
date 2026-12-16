@@ -12,6 +12,7 @@ import {
 import ProblemDetail from './ProblemDetail';
 import CategoryBadge from './CategoryBadge';
 import WorkShot from './WorkShot';
+import TricretaFeature from './TricretaFeature';
 import { closeOverlay, pathFor, routeLink, useRouteState } from '../lib/route';
 
 const INITIAL_VISIBLE = 9;
@@ -151,6 +152,9 @@ export default function ProblemIndex() {
             );
           })}
         </div>
+
+        {/* ---------- The founder's own product ---------- */}
+        <TricretaFeature />
 
         {/* ---------- Result meter ---------- */}
         <div className="mt-6 flex items-center justify-center gap-4 border-t border-[var(--line-soft)] pt-4">

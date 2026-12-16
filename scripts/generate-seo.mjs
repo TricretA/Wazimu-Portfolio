@@ -157,13 +157,17 @@ ${items}
  * llms.txt / llms-full.txt
  * ------------------------------------------------------------------ */
 
-function llmsTxt({ origin, site, services, problems, insights, categories }) {
+function llmsTxt({ origin, site, tricreta, services, problems, insights, categories }) {
   const lines = [
     `# ${site.name} (${site.workName})`,
     '',
     `> ${site.jobTitle} based in ${site.location.country}. Builds ${site.specialism} for businesses across ${site.location.region} and remotely worldwide. ${problems.length} documented case studies, each naming a real business problem, the system built to remove it, and what changed afterwards.`,
     '',
     `Contact: WhatsApp ${site.phone} · ${site.email} · ${origin}/contact`,
+    '',
+    '## My startup',
+    '',
+    `- [${tricreta.name}](${origin}/tricreta/): ${tricreta.summary} Founded by ${site.name}. ${tricreta.url}`,
     '',
     '## Services',
     ''
@@ -202,7 +206,7 @@ function llmsTxt({ origin, site, services, problems, insights, categories }) {
   return lines.join('\n');
 }
 
-function llmsFullTxt({ origin, site, services, problems, insights, aboutParagraphs }) {
+function llmsFullTxt({ origin, site, tricreta, services, problems, insights, aboutParagraphs }) {
   const out = [
     `# ${site.name} (${site.workName}) — complete site content`,
     '',
@@ -215,6 +219,17 @@ function llmsFullTxt({ origin, site, services, problems, insights, aboutParagrap
     '',
     `Contact: WhatsApp ${site.phone} · email ${site.email} · ${origin}/contact`,
     `Links: ${site.socials.linkedin} · ${site.socials.github} · ${site.cvUrl}`,
+    '',
+    '---',
+    '',
+    '## My startup',
+    '',
+    `### ${tricreta.name}`,
+    '',
+    `URL: ${origin}/tricreta/`,
+    `Website: ${tricreta.url}`,
+    '',
+    tricreta.summary,
     '',
     '---',
     '',
@@ -284,7 +299,7 @@ async function main() {
   }
   const mod = await import(`file://${entryPath.replace(/\\/g, '/')}`);
   const { routeTable, seo } = mod;
-  const { site, services, problems, insights, categories, aboutParagraphs } = seo;
+  const { site, tricreta, services, problems, insights, categories, aboutParagraphs } = seo;
   const origin = site.origin;
   const today = new Date().toISOString().slice(0, 10);
 
@@ -292,10 +307,10 @@ async function main() {
     'robots.txt': robotsTxt(origin),
     'sitemap.xml': sitemapXml(origin, routeTable, today),
     'rss.xml': rssXml(origin, site, insights),
-    'llms.txt': llmsTxt({ origin, site, services, problems, insights, categories }),
+    'llms.txt': llmsTxt({ origin, site, tricreta, services, problems, insights, categories }),
     'llms-full.txt': llmsFullTxt({
       origin,
-      site,
+      site, tricreta,
       services,
       problems,
       insights,

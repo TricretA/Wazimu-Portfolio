@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "scripts/generate-seo.mjs": {
-    "mtime": 1790080754.7463982,
-    "seen": 1795514491.9593186,
-    "ast_hash": "b862db14810d520c904c12b825de0e2a",
+    "mtime": 1797433391.6726215,
+    "seen": 1797433660.3070624,
+    "ast_hash": "50347d43a5db982c6e1bb79db8f6eae5",
     "semantic_hash": ""
   },
   "scripts/prerender.mjs": {
@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1795514533.44621,
-    "seen": 1795514844.4749358,
-    "ast_hash": "9795fb3b76a771449e9483369671b2e5",
+    "mtime": 1797433391.2783606,
+    "seen": 1797433660.307082,
+    "ast_hash": "38412f5b823e96312044ace7ec3be1aa",
     "semantic_hash": ""
   },
   "src/components/AboutModal.tsx": {
@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "src/components/ProblemIndex.tsx": {
-    "mtime": 1790081714.0818782,
-    "seen": 1795514491.9595277,
-    "ast_hash": "63cf16e750595bed358b926d0354a573",
+    "mtime": 1797433391.4337552,
+    "seen": 1797433660.3071744,
+    "ast_hash": "58a266fade2b5b1c73327f1e8af5538b",
     "semantic_hash": ""
   },
   "src/components/ServiceIndexPage.tsx": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/data/problems.ts": {
-    "mtime": 1795518533.9762459,
-    "seen": 1795518637.517314,
-    "ast_hash": "683db01a055826639187abbafdce6aca",
+    "mtime": 1797433391.6808107,
+    "seen": 1797433660.3072388,
+    "ast_hash": "fe83f3ac9de442f76cffcf44d56e9542",
     "semantic_hash": ""
   },
   "src/data/services.ts": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "src/entry-server.tsx": {
-    "mtime": 1790082000.1504867,
-    "seen": 1795514491.9597154,
-    "ast_hash": "804199257ce8fb2382b02ede2028f2b3",
+    "mtime": 1797433391.461095,
+    "seen": 1797433660.3072588,
+    "ast_hash": "3066f41a5081a43829dea851a47438d8",
     "semantic_hash": ""
   },
   "src/hooks/useModalBehaviour.ts": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "src/lib/meta.ts": {
-    "mtime": 1795514533.6129797,
-    "seen": 1795514844.4753704,
-    "ast_hash": "c0e068843a1f6056882ae002a2134b8e",
+    "mtime": 1797433391.3433256,
+    "seen": 1797433660.3072717,
+    "ast_hash": "3b2aa5a0144becb777216c4e7acae95f",
     "semantic_hash": ""
   },
   "src/lib/openProblem.ts": {
@@ -252,15 +252,15 @@
     "semantic_hash": ""
   },
   "src/lib/route.ts": {
-    "mtime": 1795514533.5572104,
-    "seen": 1795514844.4753926,
-    "ast_hash": "bf739a05729441c2b7d34dc404535b95",
+    "mtime": 1797433391.244311,
+    "seen": 1797433660.3072796,
+    "ast_hash": "c22245f315cbbebff20b8a762889f651",
     "semantic_hash": ""
   },
   "src/lib/schema.ts": {
-    "mtime": 1795514533.6129797,
-    "seen": 1795514844.4754028,
-    "ast_hash": "89ef5bef1e4529afb73d76dac0dc9d93",
+    "mtime": 1797433391.399302,
+    "seen": 1797433660.3072834,
+    "ast_hash": "8a4584031572f18393c00c1ab51c7be5",
     "semantic_hash": ""
   },
   "src/main.tsx": {
@@ -1067,16 +1067,100 @@
     "ast_hash": "3d89f56265dd18ee61655d442c9e23f3",
     "semantic_hash": ""
   },
-  "public/work/tricid.webp": {
-    "mtime": 1795518481.2410471,
-    "seen": 1795518637.5180004,
-    "ast_hash": "c3a351ae5a91370aaa8121b2cf57a125",
-    "semantic_hash": ""
-  },
   "public/work/zafiro.webp": {
     "mtime": 1795518481.9004807,
     "seen": 1795518637.5180883,
     "ast_hash": "369360b8987da6056e68efd60a4943df",
+    "semantic_hash": ""
+  },
+  "src/components/TricretaFeature.tsx": {
+    "mtime": 1797433390.5989776,
+    "seen": 1797433660.3072004,
+    "ast_hash": "55f41fefbf103f8c53b27aa570105ba8",
+    "semantic_hash": ""
+  },
+  "src/components/TricretaPage.tsx": {
+    "mtime": 1797433390.6705444,
+    "seen": 1797433660.307205,
+    "ast_hash": "8aa88d0c81b18e6df98e16974182565d",
+    "semantic_hash": ""
+  },
+  "src/components/TricretaSocials.tsx": {
+    "mtime": 1797433390.3282826,
+    "seen": 1797433660.3072085,
+    "ast_hash": "798ef1bbcda2f2a19ba74e1704d1d8fd",
+    "semantic_hash": ""
+  },
+  "src/data/tricreta.ts": {
+    "mtime": 1797433390.132335,
+    "seen": 1797433660.307255,
+    "ast_hash": "511e81ca00f0bc29ad93ee264336b0e4",
+    "semantic_hash": ""
+  },
+  "src/lib/useFadeUp.ts": {
+    "mtime": 1797433390.25439,
+    "seen": 1797433660.3072872,
+    "ast_hash": "9172e9f8580815a3941095f490c3b56c",
+    "semantic_hash": ""
+  },
+  "public/tricreta/ad-poster.jpg": {
+    "mtime": 1797433389.2362957,
+    "seen": 1797433660.3076637,
+    "ast_hash": "f545e0145ca78e52be10eded4ac61fd7",
+    "semantic_hash": ""
+  },
+  "public/tricreta/agency-invoice-1.webp": {
+    "mtime": 1797433389.8456662,
+    "seen": 1797433660.3076682,
+    "ast_hash": "8a350968daa52c0f4a7bf24ae6db8e1c",
+    "semantic_hash": ""
+  },
+  "public/tricreta/banner.webp": {
+    "mtime": 1797433387.902044,
+    "seen": 1797433660.3076723,
+    "ast_hash": "25f1d6a6a3e4f7890792dc5a558ec27b",
+    "semantic_hash": ""
+  },
+  "public/tricreta/events-speaker.webp": {
+    "mtime": 1797433389.4717402,
+    "seen": 1797433660.3076758,
+    "ast_hash": "9b2ee97a7b8754566cc94a97161fbc6a",
+    "semantic_hash": ""
+  },
+  "public/tricreta/og.png": {
+    "mtime": 1797433388.1541736,
+    "seen": 1797433660.3076794,
+    "ast_hash": "f503bfbbebee2f90501759c3b327fca5",
+    "semantic_hash": ""
+  },
+  "public/tricreta/realestate-villa.webp": {
+    "mtime": 1797433389.3962173,
+    "seen": 1797433660.307683,
+    "ast_hash": "db6e54c7b209f90fed7c1e73e95efa92",
+    "semantic_hash": ""
+  },
+  "public/tricreta/restaurant-offer.webp": {
+    "mtime": 1797433389.3175235,
+    "seen": 1797433660.3076863,
+    "ast_hash": "b1fbf4242a16e46909fbf2ffce96a576",
+    "semantic_hash": ""
+  },
+  "public/tricreta/school-certificate-1.webp": {
+    "mtime": 1797433389.759723,
+    "seen": 1797433660.30769,
+    "ast_hash": "d4d36b1a30f5ff3faae7ad446a5064b5",
+    "semantic_hash": ""
+  },
+  "public/tricreta/shop-sale.webp": {
+    "mtime": 1797433389.6814396,
+    "seen": 1797433660.3076935,
+    "ast_hash": "f8784e1dd02836e4c47bcb0724914211",
+    "semantic_hash": ""
+  },
+  "public/tricreta/ad.mp4": {
+    "mtime": 1797433389.154584,
+    "seen": 1797433660.3079007,
+    "ast_hash": "a523433b31a762c4e36a796bac9ce025",
     "semantic_hash": ""
   },
   "package-lock.json": {
