@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react';
 import { insights, type Insight } from '../data/insights';
 import { site } from '../data/site';
 import { pathFor, routeLink } from '../lib/route';
@@ -48,7 +47,7 @@ export default function InsightPage({ post }: Props) {
       lede={post.dek}
     >
       <article>
-        <p className="m-0 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[var(--faint)]">
+        <p className="m-0 text-sm text-[var(--faint)]">
           <span>Published </span>
           <time dateTime={post.published}>{formatDate(post.published)}</time>
           {post.updated && post.updated !== post.published && (
@@ -79,7 +78,7 @@ export default function InsightPage({ post }: Props) {
             {site.specialism}.
           </p>
           <a {...routeLink(pathFor.contact())} className="primary-button mt-6">
-            Talk about your bottleneck <ArrowRight className="h-4 w-4" />
+            Talk about your bottleneck
           </a>
         </footer>
       </article>

@@ -20,7 +20,7 @@ export default function AboutModal({ onClose }: Props) {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.22 }}
         onClick={onClose}
-        className="fixed inset-0 z-[95] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
+        className="fixed inset-0 z-[95] flex items-center justify-center bg-[var(--scrim)] p-4"
       >
         <motion.div
           role="dialog"
@@ -49,6 +49,7 @@ export default function AboutModal({ onClose }: Props) {
           */}
           <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--line-soft)] bg-black/40">
             <video
+              poster="/portrait.webp"
               src="/hello.mp4"
               className="aspect-video w-full object-cover"
               controls

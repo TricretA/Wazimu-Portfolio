@@ -1,4 +1,4 @@
-import { Mail, Phone, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { site } from '../data/site';
 import { services } from '../data/services';
@@ -104,7 +104,7 @@ export default function ContactPage() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 font-semibold text-[var(--text)] underline decoration-[var(--line)] underline-offset-4 transition-colors hover:decoration-[var(--text)]"
         >
-          the CV <ArrowUpRight className="h-3 w-3" />
+          the CV
         </a>
         .
       </p>

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { X, ArrowRight } from 'lucide-react';
+import { X, } from 'lucide-react';
 import { insights, findInsight, type Insight } from '../data/insights';
 import { closeOverlay, pathFor, routeLink, useRouteState } from '../lib/route';
 import { useModalBehaviour } from '../hooks/useModalBehaviour';
@@ -21,7 +21,7 @@ function InsightModal({ post, onClose }: { post: Insight; onClose: () => void })
         exit={{ opacity: 0 }}
         transition={{ duration: 0.22 }}
         onClick={onClose}
-        className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
+        className="fixed inset-0 z-[90] flex items-center justify-center bg-[var(--scrim)] p-4"
       >
         <motion.article
           role="dialog"
@@ -86,41 +86,21 @@ export default function Insights() {
           <h2 className="section-title">Things worth saying out loud</h2>
           <a
             {...routeLink(pathFor.insightIndex())}
-            className="mono-tag mt-6 inline-flex items-center gap-1.5 transition-colors hover:!text-[var(--text)]"
+            className="text-link justify-self-start"
           >
-            All writing <ArrowRight className="h-3 w-3" />
+            All writing
           </a>
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {insights.map((post, index) => (
-            <motion.a
-              key={post.id}
-              initial={{ y: reduce ? 0 : 20 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{
-                duration: 0.5,
-                delay: reduce ? 0 : index * 0.08,
-                ease: [0.16, 1, 0.3, 1]
-              }}
-              {...routeLink(pathFor.insight(post.slug), { modal: true })}
-              className="glass-card group flex h-full flex-col items-center p-6 text-center hover:-translate-y-1"
-            >
-              <span className="mono-tag mb-4">{readTime(post.minutes)}</span>
-
-              <h3 className="text-[1.05rem] font-semibold leading-snug tracking-tight">
-                {post.title}
-              </h3>
-
-              <p className="mt-3 text-[0.84rem] leading-relaxed text-[var(--muted)]">
-                {post.dek}
-              </p>
-
-              <span className="mono-tag mt-auto inline-flex items-center gap-1.5 pt-6 transition-colors group-hover:!text-[var(--text)]">
-                Take a look <ArrowRight className="h-3 w-3" />
+        <div className="rows">
+          {insights.map((post) => (
+            <a key={post.id} {...routeLink(pathFor.insight(post.slug), { modal: true })} className="group">
+              <h3 className="text-xl leading-snug group-hover:text-[var(--amber)]">{post.title}</h3>
+              <span>
+                <span className="block text-[var(--soft)]">{post.dek}</span>
+                <span className="mono-tag mt-2 block">{readTime(post.minutes)}</span>
               </span>
-            </motion.a>
+            </a>
           ))}
         </div>
       </div>

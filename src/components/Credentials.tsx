@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Award } from 'lucide-react';
+import { Award } from 'lucide-react';
 import { credentials, type Credential } from '../data/credentials';
 
 /**
@@ -65,7 +65,7 @@ export default function Credentials() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             style={{ '--cat-rgb': 'var(--rgb-amber)' } as CSSProperties}
-            className="glass-card mx-auto mt-12 max-w-3xl overflow-hidden"
+            className="glass-card mt-12 overflow-hidden"
           >
             <div className="grid grid-cols-1 md:grid-cols-[auto_1fr]">
               <div className="flex items-center justify-center border-b border-[var(--line-soft)] p-6 md:border-b-0 md:border-r md:p-7">
@@ -73,12 +73,11 @@ export default function Credentials() {
               </div>
 
               <div className="p-6 text-left md:p-7">
-                <div className="mono-tag !text-[var(--amber)]">Credential</div>
                 <h3 className="mt-2 text-[1.1rem] font-semibold tracking-tight">
                   {credential.title}
                 </h3>
                 <p className="mt-1 text-[0.8rem] text-[var(--muted)]">
-                  {credential.issuer} · Awarded to {credential.awardedTo}
+                  {credential.issuer}, awarded to {credential.awardedTo}
                 </p>
 
                 <p className="mt-4 text-[0.86rem] leading-relaxed text-[var(--soft)]">
@@ -110,7 +109,7 @@ export default function Credentials() {
                   rel="noopener noreferrer"
                   className="secondary-button mt-6"
                 >
-                  View certificate <ArrowUpRight className="h-3.5 w-3.5" />
+                  View certificate
                 </a>
               </div>
             </div>

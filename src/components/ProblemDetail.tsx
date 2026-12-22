@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { X, ArrowUpRight, Lock } from 'lucide-react';
+import { X, Lock } from 'lucide-react';
 import type { SolvedProblem } from '../data/problems';
 import { site } from '../data/site';
 import { useModalBehaviour } from '../hooks/useModalBehaviour';
@@ -23,7 +23,7 @@ export default function ProblemDetail({ problem, onClose }: Props) {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.22 }}
         onClick={onClose}
-        className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
+        className="fixed inset-0 z-[90] flex items-center justify-center bg-[var(--scrim)] p-4"
       >
         <motion.div
           role="dialog"
@@ -35,12 +35,12 @@ export default function ProblemDetail({ problem, onClose }: Props) {
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           onClick={(event) => event.stopPropagation()}
           data-category={problem.category}
-          className="glass-panel custom-scrollbar relative max-h-[88vh] w-full max-w-2xl overflow-y-auto text-center"
+          className="glass-panel custom-scrollbar relative max-h-[88vh] w-full max-w-2xl overflow-y-auto"
         >
           <button
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-5 top-5 z-[2] rounded-full border border-[var(--line-soft)] bg-black/50 p-2 text-[var(--soft)] backdrop-blur-md transition-colors hover:bg-black/70 hover:text-[var(--text)]"
+            className="absolute right-5 top-5 z-[2] rounded-full border border-[var(--line-soft)] bg-[var(--scrim)] p-2 text-[var(--soft)] transition-colors hover:bg-[var(--scrim)] hover:text-[var(--text)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -58,22 +58,22 @@ export default function ProblemDetail({ problem, onClose }: Props) {
 
             <div className="mt-8 space-y-3 text-left">
               <div className="register register--problem">
-                <div className="register-head justify-center">The problem</div>
-                <p className="register-body text-center">{problem.problem}</p>
+                <div className="register-head">The problem</div>
+                <p className="register-body">{problem.problem}</p>
               </div>
 
               <div className="register register--solution">
-                <div className="register-head justify-center">What I built</div>
-                <p className="register-body text-center">{problem.solution}</p>
+                <div className="register-head">What I built</div>
+                <p className="register-body">{problem.solution}</p>
               </div>
 
               <div className="register register--outcome">
-                <div className="register-head justify-center">The outcome</div>
-                <p className="register-body text-center">{problem.outcome}</p>
+                <div className="register-head">The outcome</div>
+                <p className="register-body">{problem.outcome}</p>
               </div>
             </div>
 
-            <div className="mt-8 flex flex-col items-center gap-4 border-t border-[var(--line-soft)] pt-7">
+            <div className="mt-8 flex flex-col items-start gap-4 border-t border-[var(--line-soft)] pt-7">
               {problem.link ? (
                 <a
                   href={problem.link}
@@ -81,7 +81,7 @@ export default function ProblemDetail({ problem, onClose }: Props) {
                   rel="noopener noreferrer"
                   className="primary-button"
                 >
-                  {problem.linkText ?? 'View live'} <ArrowUpRight className="h-4 w-4" />
+                  {problem.linkText ?? 'View live'}
                 </a>
               ) : (
                 // Running, but the client keeps it off the open web. A dead
@@ -93,7 +93,7 @@ export default function ProblemDetail({ problem, onClose }: Props) {
                   rel="noopener noreferrer"
                   className="secondary-button"
                 >
-                  <Lock className="h-3.5 w-3.5" /> Private deployment · request access
+                  <Lock className="h-3.5 w-3.5" /> Private deployment, request access
                 </a>
               )}
 
@@ -104,7 +104,7 @@ export default function ProblemDetail({ problem, onClose }: Props) {
                   rel="noopener noreferrer"
                   className="secondary-button"
                 >
-                  View source <ArrowUpRight className="h-3.5 w-3.5" />
+                  View source
                 </a>
               )}
 
