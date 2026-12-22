@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { tricreta } from '../data/tricreta';
 import { site } from '../data/site';
 import { pathFor } from '../lib/route';
@@ -69,7 +68,7 @@ export default function TricretaPage() {
   return (
     <PageShell
       crumbs={[{ label: 'Home', path: pathFor.home() }, { label: tricreta.name }]}
-      meta={<span className="mono-tag">My startup · {tricreta.status}</span>}
+      meta={<span className="mono-tag">My startup. {tricreta.status}.</span>}
       title="Tricreta: design once, render everywhere"
       lede={`${tricreta.summary} I am ${site.name}, its founder.`}
       banner={
@@ -86,7 +85,7 @@ export default function TricretaPage() {
               rel="noopener noreferrer"
               className={index < 2 ? 'primary-button' : 'secondary-button'}
             >
-              {link.label} <ArrowUpRight className="h-4 w-4" />
+              {link.label}
             </a>
           ))}
           <TricretaSocials />
@@ -156,7 +155,7 @@ export default function TricretaPage() {
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <a href="https://tricreta.com/waitlist" target="_blank" rel="noopener noreferrer" className="primary-button">
-              Join the waitlist <ArrowUpRight className="h-4 w-4" />
+              Join the waitlist
             </a>
             <TricretaSocials />
           </div>

@@ -45,7 +45,6 @@ interface Props {
  */
 export default function PageShell({
   title,
-  eyebrow,
   lede,
   crumbs,
   meta,
@@ -70,9 +69,7 @@ export default function PageShell({
 
   return (
     <div className="page-shell">
-      <div className="aurora-layer" aria-hidden="true" />
-
-      <header className="relative z-[2] border-b border-[var(--line-soft)]">
+      <header className="border-b border-[var(--line-soft)]">
         <div className="shell-width flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
           <a
             {...routeLink(pathFor.home())}
@@ -90,14 +87,14 @@ export default function PageShell({
               <span className="block truncate text-[0.9rem] font-bold tracking-tight">
                 {site.name}
               </span>
-              <span className="mt-0.5 block font-mono text-[0.6rem] font-medium uppercase tracking-[0.18em] text-[var(--faint)]">
+              <span className="block text-sm text-[var(--muted)]">
                 {site.workName}
               </span>
             </span>
           </a>
 
           <nav aria-label="Sections">
-            <ul className="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0 text-[0.8rem] font-medium text-[var(--muted)]">
+            <ul className="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0 text-[0.95rem] font-medium text-[var(--soft)]">
               {nav.map((item) => (
                 <li key={item.path}>
                   <a
@@ -116,13 +113,13 @@ export default function PageShell({
       <main className="page-content">
         <div
           className={`shell-width pb-20 pt-10 sm:pb-28 sm:pt-14 ${
-            width === 'prose' ? 'max-w-[820px]' : ''
+            width === 'prose' ? '!max-w-[900px]' : ''
           }`}
         >
           {/* A visible trail, not just schema: it is the only way back up the
               hierarchy on a page someone landed on cold from a search result. */}
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--faint)]">
+            <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-sm text-[var(--muted)]">
               {crumbs.map((crumb, index) => (
                 <li key={crumb.label} className="flex items-center gap-1.5">
                   {index > 0 && <ChevronRight className="h-3 w-3 opacity-50" aria-hidden="true" />}
@@ -159,7 +156,6 @@ export default function PageShell({
             animate={{ y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
-            {eyebrow && <span className="mono-tag">{eyebrow}</span>}
             {meta}
             <h1 className="section-title mt-3">{title}</h1>
             {lede && (

@@ -1,4 +1,3 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { site, aboutParagraphs, aboutFacts, knowsAbout } from '../data/site';
 import { problemCount, liveSystemCount } from '../data/problems';
 import { pathFor, routeLink } from '../lib/route';
@@ -95,7 +94,7 @@ export default function AboutPage() {
                 rel="noopener noreferrer me"
                 className="inline-flex items-center gap-1 transition-colors hover:text-[var(--text)]"
               >
-                {link.label} <ArrowUpRight className="h-3 w-3" />
+                {link.label}
               </a>
             </li>
           ))}
@@ -103,7 +102,7 @@ export default function AboutPage() {
       </section>
 
       <a {...routeLink(pathFor.contact())} className="primary-button mt-12">
-        Start a project <ArrowRight className="h-4 w-4" />
+        Start a project
       </a>
     </PageShell>
   );

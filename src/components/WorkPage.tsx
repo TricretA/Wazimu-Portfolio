@@ -1,4 +1,4 @@
-import { ArrowUpRight, Lock, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Lock, ArrowLeft, } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { solvedProblems, type SolvedProblem } from '../data/problems';
 import { testimonials, displayName, displayMeta } from '../data/testimonials';
@@ -82,7 +82,7 @@ export default function WorkPage({ problem }: Props) {
                     <span className="font-semibold text-[var(--text)]">
                       {displayName(quote)}
                     </span>
-                    <span className="mx-1.5 text-[var(--faint)]">·</span>
+                    <span>, </span>
                     {displayMeta(quote)}
                   </figcaption>
                 </figure>
@@ -99,7 +99,7 @@ export default function WorkPage({ problem }: Props) {
               rel="noopener noreferrer"
               className="primary-button"
             >
-              {problem.linkText ?? 'View live'} <ArrowUpRight className="h-4 w-4" />
+              {problem.linkText ?? 'View live'}
             </a>
           ) : (
             /* Running, but the client keeps it off the open web. A dead chip is
@@ -110,7 +110,7 @@ export default function WorkPage({ problem }: Props) {
               rel="noopener noreferrer"
               className="secondary-button"
             >
-              <Lock className="h-3.5 w-3.5" /> Private deployment · request access
+              <Lock className="h-3.5 w-3.5" /> Private deployment, request access
             </a>
           )}
 
@@ -121,7 +121,7 @@ export default function WorkPage({ problem }: Props) {
               rel="noopener noreferrer"
               className="secondary-button"
             >
-              View source <ArrowUpRight className="h-3.5 w-3.5" />
+              View source
             </a>
           )}
 
@@ -177,7 +177,7 @@ export default function WorkPage({ problem }: Props) {
               className="inline-flex max-w-[45%] items-center gap-2 text-[0.82rem] text-[var(--muted)] transition-colors hover:text-[var(--text)]"
             >
               <span className="truncate">{next.title}</span>
-              <ArrowRight className="h-3.5 w-3.5 flex-shrink-0" />
+
             </a>
           )}
         </nav>
