@@ -1,5 +1,4 @@
-import { useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useScroll } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 const PROCESS = [
   {
@@ -24,34 +23,75 @@ const PROCESS = [
   }
 ];
 
+/** Seconds for one full sweep — must match the CSS animation duration. */
+const CYCLE = 6;
+
 export default function Method() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  // Starts complete, so the prerendered page reads fully without scripts.
-  const [active, setActive] = useState(PROCESS.length - 1);
-  useMotionValueEvent(scrollYProgress, 'change', (v) =>
-    setActive(Math.min(PROCESS.length - 1, Math.floor(v * (PROCESS.length + 0.5))))
-  );
+  const reduce = useReducedMotion();
 
   return (
-    <section id="method" ref={ref} className="band section-divider run">
-      <div className="run-pin">
-        <div className="shell-width">
-          <div className="section-head">
-            <h2 className="section-title">How the work runs</h2>
-            <p className="section-copy">Four steps, every time. Nothing gets built before the problem is understood.</p>
+    <section id="method" className="section-band section-divider relative overflow-hidden">
+      {/* Counterweight to the hero figure — same treatment, opposite edge. */}
+      <img
+        src="/portrait.webp"
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        className="method-portrait"
+      />
+
+      <div className="shell-width relative z-[1]">
+        <motion.div
+          initial={{ y: reduce ? 0 : 20 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="section-head"
+        >
+          <h2 className="section-title">How the work runs</h2>
+          <p className="section-copy">
+            Four steps, every time. Nothing gets built before the problem is understood.
+          </p>
+        </motion.div>
+
+        <div className="relative mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {/* Rail spans the node centres, so the charge lands dead on each one. */}
+          <div className="method-rail pointer-events-none hidden lg:block" aria-hidden="true">
+            <span className="method-charge" />
           </div>
-          <div className="run-track" aria-hidden="true">
-            <motion.span style={{ scaleX: scrollYProgress }} />
-          </div>
-          <ol className="steps">
-            {PROCESS.map((item, i) => (
-              <li key={item.step} data-on={i <= active}>
-                <h3 className="text-2xl">{item.title}</h3>
-                <p className="mt-2 text-[var(--soft)]">{item.desc}</p>
-              </li>
-            ))}
-          </ol>
+
+          {PROCESS.map((item, index) => (
+            <motion.div
+              key={item.step}
+              initial={{ y: reduce ? 0 : 18 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{
+                duration: 0.5,
+                delay: reduce ? 0 : index * 0.1,
+                ease: [0.16, 1, 0.3, 1]
+              }}
+              className="relative flex flex-col items-center text-center"
+            >
+              {/*
+                The charge travels 0→100% of the rail linearly, and node i sits
+                at (i + 0.5)/4 of it. Delaying the spark by that fraction of the
+                cycle makes it fire exactly as the charge arrives.
+              */}
+              <div
+                className="method-node mb-5"
+                style={{
+                  animationDelay: `${(((index + 0.5) / PROCESS.length) * CYCLE).toFixed(2)}s`
+                }}
+              >
+                {item.step}
+              </div>
+              <h3 className="text-base font-semibold tracking-tight">{item.title}</h3>
+              <p className="mt-2 max-w-[28ch] text-[0.84rem] leading-relaxed text-[var(--muted)]">
+                {item.desc}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

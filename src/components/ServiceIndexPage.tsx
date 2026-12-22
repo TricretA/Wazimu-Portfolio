@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { services } from '../data/services';
 import { site } from '../data/site';
 import { pathFor, routeLink } from '../lib/route';
@@ -34,7 +35,7 @@ export default function ServiceIndexPage() {
                     {service.title}
                   </span>
                   {index < 2 && (
-                    <span className="ml-auto rounded-full border border-[var(--line)] px-2 py-0.5 text-sm text-[var(--amber)]">
+                    <span className="ml-auto rounded-full border border-[var(--line)] px-2 py-0.5 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-[var(--amber)]">
                       Specialism
                     </span>
                   )}
@@ -56,7 +57,7 @@ export default function ServiceIndexPage() {
                 </span>
 
                 <span className="mono-tag mt-auto inline-flex items-center gap-1.5 pt-6">
-                  Read more
+                  Read more <ArrowRight className="h-3 w-3" />
                 </span>
               </a>
             </li>

@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { services, type Service } from '../data/services';
 import { solvedProblems } from '../data/problems';
 import { site } from '../data/site';
@@ -94,7 +94,7 @@ export default function ServicePage({ service }: Props) {
             {...routeLink(pathFor.workIndex())}
             className="mono-tag mt-5 inline-flex items-center gap-1.5 transition-colors hover:!text-[var(--text)]"
           >
-            See all case studies
+            See all case studies <ArrowRight className="h-3 w-3" />
           </a>
         </section>
       )}

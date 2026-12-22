@@ -25,8 +25,8 @@ const ssrDir = path.join(root, '.ssr');
  * ------------------------------------------------------------------ */
 
 const FONT_CSS =
-  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,650;12..96,750&family=Figtree:wght@400;500;600;700' +
-  '&family=JetBrains+Mono:wght@400;500;600&display=swap';
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800' +
+  '&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap';
 
 const escapeHtml = (value) =>
   String(value)
@@ -78,7 +78,7 @@ function buildHead(head, schema, siteTags = []) {
   const tags = [
     '<meta charset="UTF-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-    '<meta name="theme-color" content="#110d0a" />',
+    '<meta name="theme-color" content="#020307" />',
     '<meta name="color-scheme" content="dark" />',
     `<title>${escapeHtml(head.title)}</title>`,
     `<meta name="title" content="${escapeHtml(head.title)}" />`,

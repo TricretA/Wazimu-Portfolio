@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Search, X, SlidersHorizontal, } from 'lucide-react';
+import { Search, X, SlidersHorizontal, ArrowUpRight, ArrowRight } from 'lucide-react';
 import {
   solvedProblems,
   categories,
@@ -12,6 +12,7 @@ import {
 import ProblemDetail from './ProblemDetail';
 import CategoryBadge from './CategoryBadge';
 import WorkShot from './WorkShot';
+import TricretaFeature from './TricretaFeature';
 import { closeOverlay, pathFor, routeLink, useRouteState } from '../lib/route';
 
 const INITIAL_VISIBLE = 9;
@@ -97,7 +98,7 @@ export default function ProblemIndex() {
             .
           </p>
 
-          <div className="relative mt-8 w-full max-w-md">
+          <div className="relative mt-8 w-full max-w-sm">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--faint)]" />
             <input
               ref={searchRef}
@@ -106,7 +107,7 @@ export default function ProblemIndex() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search problems…"
               aria-label="Search problems"
-              className="text-input !pl-11 !pr-10"
+              className="text-input !pl-11 !pr-10 text-center"
             />
             {query && (
               <button
@@ -126,7 +127,7 @@ export default function ProblemIndex() {
           scroll back to them, so the row only centres once it wraps instead of
           scrolls.
         */}
-        <div className="hide-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+        <div className="hide-scrollbar mt-8 flex justify-start gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible">
           {categories.map((category) => {
             const count =
               category === 'All'
@@ -152,11 +153,14 @@ export default function ProblemIndex() {
           })}
         </div>
 
+        {/* ---------- The founder's own product ---------- */}
+        <TricretaFeature />
+
         {/* ---------- Result meter ---------- */}
-        <div className="mt-8 flex items-center justify-between gap-4 border-t border-[var(--line-soft)] pt-4">
+        <div className="mt-6 flex items-center justify-center gap-4 border-t border-[var(--line-soft)] pt-4">
           <span className="mono-tag">
             {filtered.length} {filtered.length === 1 ? 'result' : 'results'}
-            {hasFilters && ', filtered'}
+            {hasFilters && ' · filtered'}
           </span>
           {hasFilters && (
             <button
@@ -190,27 +194,31 @@ export default function ProblemIndex() {
                     }}
                     {...routeLink(pathFor.work(project.slug), { modal: true })}
                     data-category={project.category}
-                    className="glass-card group flex h-full flex-col overflow-hidden"
+                    className="glass-card group flex h-full flex-col overflow-hidden text-center hover:-translate-y-1"
                   >
                     <div className="overflow-hidden border-b border-[var(--line-soft)]">
                       <WorkShot problem={project} />
                     </div>
 
-                    <div className="flex flex-1 flex-col p-6">
+                    <div className="flex flex-1 flex-col items-center p-6">
                       <CategoryBadge category={project.category} className="mb-3.5" />
-                      <h3 className="text-xl leading-snug">
+                      <h3 className="text-[1.02rem] font-semibold leading-snug tracking-tight">
                         {project.title}
                       </h3>
-                      <p className="clamp-3 mt-2.5 text-[var(--muted)]">
+                      <p className="clamp-3 mt-2.5 text-[0.84rem] leading-relaxed text-[var(--muted)]">
                         {project.summary}
                       </p>
+
+                      <span className="secondary-button mt-6 !min-h-[2.4rem] !px-4 !text-[0.78rem] group-hover:border-[var(--line-strong)] group-hover:text-[var(--text)]">
+                        Details <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
                     </div>
                   </motion.a>
                 ))}
               </AnimatePresence>
             </motion.div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-6">
+            <div className="mt-10 flex flex-col items-center gap-4">
               {isTruncated && (
                 <button onClick={() => setShowAll(true)} className="secondary-button">
                   Show all {filtered.length} problems
@@ -221,9 +229,9 @@ export default function ProblemIndex() {
                   and stops. This is the way through to all of them. */}
               <a
                 {...routeLink(pathFor.workIndex())}
-                className="text-link"
+                className="mono-tag inline-flex items-center gap-1.5 transition-colors hover:!text-[var(--text)]"
               >
-                Browse all {problemCount} as a full index
+                Browse all {problemCount} as a full index <ArrowRight className="h-3 w-3" />
               </a>
             </div>
           </>

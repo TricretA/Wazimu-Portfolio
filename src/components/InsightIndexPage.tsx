@@ -19,7 +19,7 @@ export default function InsightIndexPage() {
               {...routeLink(pathFor.insight(post.slug))}
               className="glass-card flex flex-col p-6 text-left transition-transform hover:-translate-y-1 sm:p-7"
             >
-              <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--faint)]">
+              <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[var(--faint)]">
                 <time dateTime={post.published}>{formatDate(post.published)}</time>
                 <span aria-hidden="true">·</span>
                 <span>{post.minutes} minute read</span>

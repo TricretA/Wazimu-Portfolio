@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { tricreta } from '../data/tricreta';
 import { pathFor, routeLink } from '../lib/route';
 import { useFadeUp } from '../lib/useFadeUp';
@@ -10,24 +11,44 @@ export default function TricretaFeature() {
   useFadeUp(ref);
 
   return (
-    <section ref={ref} className="band section-band section-divider" aria-label="Tricreta, my startup">
-      <div className="shell-width grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-        <div data-fade>
-          <h2 className="section-title">{tricreta.tagline}</h2>
-          <p className="section-copy">{tricreta.summary}</p>
-          <p className="mt-5">
-            My own startup, where I am founder. <span className="tc-status">{tricreta.status}.</span>
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a {...routeLink(pathFor.tricreta())} className="secondary-button">Explore Tricreta</a>
-            <a href={tricreta.url} target="_blank" rel="noopener noreferrer" className="secondary-button">tricreta.com</a>
-          </div>
-          <div className="mt-7"><TricretaSocials /></div>
-        </div>
-        <a {...routeLink(pathFor.tricreta())} data-fade className="block">
-          <img src={tricreta.image} alt="Tricreta: design once, render everywhere. Posters, videos and PDFs, automated." width={1200} height={630} loading="lazy" decoding="async" className="tc-banner" />
-        </a>
+    <article ref={ref} className="tc-feature mt-10" aria-label="Tricreta, my startup">
+      <div data-fade className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-7">
+        <span className="mono-tag">My startup · Founder · Main project</span>
+        <span className="tc-status">{tricreta.status}</span>
       </div>
-    </section>
+
+      <a {...routeLink(pathFor.tricreta())} data-fade className="block overflow-hidden" style={{ '--d': '80ms' } as object}>
+        <img
+          src={tricreta.image}
+          alt="Tricreta: design once, render everywhere. Posters, videos and PDFs, automated."
+          width={1200}
+          height={630}
+          loading="lazy"
+          decoding="async"
+          className="tc-banner"
+        />
+      </a>
+
+      <div data-fade className="px-5 pt-6 text-center sm:px-10" style={{ '--d': '160ms' } as object}>
+        <h3 className="text-[clamp(1.35rem,3.2vw,2rem)] font-semibold tracking-tight">
+          {tricreta.tagline}
+        </h3>
+        <p className="mx-auto mt-3 max-w-[62ch] text-[0.95rem] leading-relaxed text-[var(--soft)]">
+          {tricreta.summary}
+        </p>
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a {...routeLink(pathFor.tricreta())} className="primary-button w-full sm:w-auto">
+            Explore Tricreta <ArrowRight className="h-4 w-4" />
+          </a>
+          <a href={tricreta.url} target="_blank" rel="noopener noreferrer" className="secondary-button w-full sm:w-auto">
+            tricreta.com <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <div data-fade className="flex justify-center px-5 py-6" style={{ '--d': '240ms' } as object}>
+        <TricretaSocials />
+      </div>
+    </article>
   );
 }

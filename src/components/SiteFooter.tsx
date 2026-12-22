@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { Mail } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { site } from '../data/site';
 import { problemCount } from '../data/problems';
@@ -17,7 +17,7 @@ export default function SiteFooter() {
 
   return (
     <footer id="contact" className="section-divider relative overflow-hidden">
-      <div className="shell-width py-24 sm:py-32">
+      <div className="shell-width relative z-[1] py-24 text-center sm:py-32">
         <motion.div
           initial={{ y: reduce ? 0 : 20 }}
           whileInView={{ y: 0 }}
@@ -32,24 +32,24 @@ export default function SiteFooter() {
             {problemCount} serious problems solved so far. Bring me the {ordinal(problemCount + 1)}.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href={site.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="primary-button"
+              className="primary-button whatsapp-button breathe w-full sm:w-auto"
             >
               <FaWhatsapp className="h-4 w-4" /> Start on WhatsApp
             </a>
-            <a href={`mailto:${site.email}`} className="secondary-button">
+            <a href={`mailto:${site.email}`} className="secondary-button w-full sm:w-auto">
               <Mail className="h-4 w-4" /> Let's discuss it on email
             </a>
           </div>
         </motion.div>
       </div>
 
-      <div className="shell-width border-t border-[var(--line-soft)] py-7">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="shell-width relative z-[1] border-t border-[var(--line-soft)] py-7">
+        <div className="flex flex-col items-center justify-center gap-4 text-center">
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[var(--muted)]">
             <a
               href={site.socials.github}
@@ -57,7 +57,7 @@ export default function SiteFooter() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 transition-colors hover:text-[var(--text)]"
             >
-              GitHub
+              GitHub <ArrowUpRight className="h-3 w-3" />
             </a>
             <a
               href={site.cvUrl}
@@ -65,7 +65,7 @@ export default function SiteFooter() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 transition-colors hover:text-[var(--text)]"
             >
-              CV
+              CV <ArrowUpRight className="h-3 w-3" />
             </a>
           </div>
 
@@ -74,6 +74,10 @@ export default function SiteFooter() {
           </p>
         </div>
       </div>
+
+      <span className="ghost-word" aria-hidden="true">
+        TRICRETA
+      </span>
     </footer>
   );
 }
